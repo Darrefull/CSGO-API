@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { getLanguages, parseLanguagesArg } from "./utils/languages.js";
+import { getLanguages, missingLanguages, NO_LANGUAGES_HINT, parseLanguagesArg } from "./utils/languages.js";
 import { getManifestId, getImagesJsonSha } from "./services/main.js";
 
 const args = process.argv.slice(2);
@@ -8,11 +8,11 @@ const isForce = args.includes("--force");
 const codes = parseLanguagesArg(args);
 
 if (codes.length === 0) {
-    console.error("Error: no languages specified. Pass --languages en,ru,uk (comma-separated folder codes).");
+    console.error(NO_LANGUAGES_HINT);
     process.exit(1);
 }
 
-const languages = getLanguages(codes);
+let languages = getLanguages(codes);
 
 if (languages.length === 0) {
     console.error(`Error: none of the provided codes match known languages: ${codes.join(", ")}`);
@@ -60,8 +60,9 @@ if (isForce) {
 } else {
     const manifestChanged = existingManifestId !== latestManifestId;
     const imagesChanged = existingImagesSha !== latestImagesSha;
+    const missing = missingLanguages(languages, "all.json");
 
-    if (!manifestChanged && !imagesChanged) {
+    if (!manifestChanged && !imagesChanged && missing.length === 0) {
         console.log("No changes detected in manifest or images.json, exiting");
         process.exit(0);
     }
@@ -71,6 +72,11 @@ if (isForce) {
     }
     if (imagesChanged) {
         console.log("images.json changed, generating new data.");
+    }
+    if (!manifestChanged && !imagesChanged) {
+        // Only the language set grew: generate the new folders, leave the rest.
+        languages = missing;
+        console.log(`No output yet for ${missing.map(l => l.folder).join(", ")}, generating it.`);
     }
 }
 

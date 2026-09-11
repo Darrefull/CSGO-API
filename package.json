@@ -8,10 +8,10 @@
     "prettier": "^3.9.4"
   },
   "scripts": {
-    "update-data": "bun update.js --languages en,zh-CN,pt-BR,es-ES,de,pl,sv",
-    "group-data": "bun group.js --languages en,zh-CN,pt-BR,es-ES,de,pl,sv",
-    "update-data-force": "bun update.js --force --languages en,zh-CN,pt-BR,es-ES,de,pl,sv",
-    "group-data-force": "bun group.js --force --languages en,zh-CN,pt-BR,es-ES,de,pl,sv",
+    "update-data": "bun update.js",
+    "group-data": "bun group.js",
+    "update-data-force": "bun update.js --force",
+    "group-data-force": "bun group.js --force",
     "generate-docs": "bun scripts/generate-docs.js",
     "format": "prettier --write \"**/*.js\" --ignore-path .gitignore"
   }

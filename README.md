@@ -28,7 +28,7 @@ node update.js --languages en,ru,uk
 node group.js  --languages en,ru,uk
 ```
 
-Use `--languages all` to run every available language. `--force` skips the manifest cache check.
+Use `--languages all` to run every available language. Without the flag the `LANGUAGES` env variable supplies the list (`LANGUAGES=en,ru,uk bun update.js`). `--force` skips the manifest cache check; a requested language with no output folder yet is generated even without it.
 
 ### In a fork
 
